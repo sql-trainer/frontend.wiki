@@ -102,3 +102,44 @@ Response
    }   
 }
 ```
+
+### Режим составления теста
+> Режим составления теста требует обязательной авторизации.
+Пользователь неавторизирован - 401
+
+__`POST /api/v1/tests/`__  
+```
+Request
+{    
+  title,
+  count_questions,
+  available_time,
+  public (true/false),
+  access_user_list (if false): [{
+    id
+  }] 
+}    
+
+Response  
+200 {
+  id,
+  title,
+  description,
+  author, 
+  available_time,
+  questions: [{
+    id,
+    question,
+    ...
+  }],
+  test_link
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
+
+### Режим администратора - добавление новых вопросов, а также БД
