@@ -11,17 +11,7 @@ Response
     questions: [{
       id,
       question,
-      db: {
-          title,
-          tables: [{
-            title,
-            props:[{
-                key,
-                value,
-                isKey
-              }]
-          }]
-       }
+      db
     }]
 }
 ```
@@ -32,6 +22,40 @@ Response
 {    
   id,
   ... 
+}
+```
+
+__`GET /api/v1/db/open/`__       
+```
+Response   
+{    
+    dbs: [{
+          title,
+          tables: [{
+            title,
+            props:[{
+                key,
+                value,
+                isKey
+              }]
+          }]
+       }]
+}
+```
+
+__`GET /api/v1/db/open/:id`__       
+```
+Response   
+{    
+   title,
+   tables: [{
+     title,
+     props:[{
+       key,
+       value,
+       isKey
+     }]
+   }]
 }
 ```
 
