@@ -76,6 +76,70 @@ Response
 }
 ```
 
+### Режим администратора - добавление новых вопросов, а также БД
+> Режим администратора требует обязательной авторизации.
+Пользователь неавторизирован - 401, не имеет права админа - 403.
+
+__`POST /api/v1/db/`__  
+```
+Request
+{    
+  title,
+  description,
+  public,
+  tables: [{
+    title,
+    props:[{
+      key,
+      value,
+      isKey
+     }]
+  }],
+  relations: [{
+    from,
+    to, 
+    type
+  }] 
+}    
+
+Response  
+200 {
+  id,
+  title,
+  description,
+  ...,
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
+
+__`POST /api/v1/tests/open/questions`__  
+```
+Request
+{    
+  question,
+  db,
+  answer
+}    
+
+Response  
+200 {
+  id,
+  question,
+  ...
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
+
 ### Режим прохождения теста
 > Режим прохождения теста требует обязательной авторизации - представляет собой набор вопросов конкретного теста, к которому пользователь имеет доступ.
 Пользователь неавторизирован - 401, не имеет доступа - 403
@@ -167,66 +231,3 @@ Response
 }
 ```
 
-### Режим администратора - добавление новых вопросов, а также БД
-> Режим администратора требует обязательной авторизации.
-Пользователь неавторизирован - 401, не имеет права админа - 403.
-
-__`POST /api/v1/db/`__  
-```
-Request
-{    
-  title,
-  description,
-  public,
-  tables: [{
-    title,
-    props:[{
-      key,
-      value,
-      isKey
-     }]
-  }],
-  relations: [{
-    from,
-    to, 
-    type
-  }] 
-}    
-
-Response  
-200 {
-  id,
-  title,
-  description,
-  ...,
-} or   
-400 {
-   error: {
-      type,
-      message 
-   }   
-}
-```
-
-__`POST /api/v1/tests/open/questions`__  
-```
-Request
-{    
-  question,
-  db,
-  answer
-}    
-
-Response  
-200 {
-  id,
-  question,
-  ...
-} or   
-400 {
-   error: {
-      type,
-      message 
-   }   
-}
-```
