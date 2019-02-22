@@ -231,3 +231,69 @@ Response
 }
 ```
 
+__`POST /api/v1/group/`__  
+```
+Request
+{    
+  name,
+  description,
+  user_list: [{
+    id
+  }] 
+}    
+
+Response  
+200 {
+  id,
+  name,
+  description,
+  user_list: [{
+    id
+  }] 
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
+
+__`GET /api/v1/group/`__  
+```
+
+Response  
+200 {
+  groups: [{
+    id,
+    name,
+    description,
+    user_list: [{
+      id
+    }]
+  }] 
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
+
+__`GET /api/v1/group/:id`__  
+```
+
+Response  
+200 {
+  id,
+  name,
+  ...
+} or   
+400 {
+   error: {
+      type,
+      message 
+   }   
+}
+```
