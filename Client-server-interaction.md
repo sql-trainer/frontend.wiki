@@ -11,7 +11,7 @@ Response
     questions: [{
       id,
       question,
-      db
+      database
     }]
 }
 ```
