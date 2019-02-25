@@ -20,18 +20,6 @@ Response
 }
 ```
 
-__`GET /api/v1/tests/open/questions`__       
-```
-Response   
-{    
-    questions: [{
-      id,
-      question,
-      database
-    }]
-}
-```
-
 __`GET /api/v1/tests/open/questions/:id`__     
 ```
 Response
