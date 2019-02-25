@@ -117,7 +117,7 @@ Response
 }
 ```
 
-__`POST /api/v1/tests/open/questions`__  
+__`POST /api/v1/questions`__  
 ```
 Request
 {    
