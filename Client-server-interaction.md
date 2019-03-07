@@ -73,7 +73,7 @@ Request
 Response  
 200 {
   success?,
-  result
+  result // as array rows (example [{"name": "name1"}, ...}])
 } or   
 400 {
    error: {
