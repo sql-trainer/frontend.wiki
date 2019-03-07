@@ -71,7 +71,10 @@ Request
 }    
 
 Response  
-200  or   
+200 {
+  success?,
+  result
+} or   
 400 {
    error: {
       type,
