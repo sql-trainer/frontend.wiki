@@ -38,7 +38,7 @@ Response
           tables: [{
             title,
             props:[{
-                key,
+                name,
                 value,
                 isKey
               }]
